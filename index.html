@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إنصاف | مشروع إنصاف للعدالة الانتقالية</title>
+<!-- Favicon (embedded PNG) -->
+<link rel="icon" href="images/logo.png">
+<!-- Web fonts: IBM Plex Sans Arabic for body text, Cairo for headings -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Design tokens: brand reds, surfaces and text colours (light theme). */
+  --red:#9b1212; --red-deep:#6e0c0c;
+  --bg:#ffffff; --surface:#f6f0ef; --ink:#1c1214; --muted:#5d4d4f; --line:#e3d6d4; --head:#8a1010; --ph:#e9dddb;
+  box-sizing:border-box;
+  /* Keep content clear of phone notches / home bars. */
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* Dark theme: follows the device setting unless data-theme="light" is set on <html>. */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#150e0f;--surface:#221617;--ink:#f6efee;--muted:#c3b1b2;--line:#3a2a2b;--head:#ff9a9a;--ph:#2f2122;color-scheme:dark}
+}
+/* Base / reset */
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,Arial,sans-serif;font-size:clamp(17px,.3vw + 16px,19px);line-height:1.95;overflow-x:hidden}
+img{max-width:100%;height:auto}
+/* Headings use Cairo (falls back to IBM Plex / system fonts). */
+h1,h2,h3{margin:0;font-family:"Cairo","IBM Plex Sans Arabic",system-ui,Tahoma,Arial,sans-serif;font-weight:800;line-height:1.5}
+h3{font-weight:600}
+p{margin:0 0 14px}
+/* Visible keyboard focus ring (accessibility). */
+:focus-visible{outline:3px solid #f0a000;outline-offset:3px}
+/* Centered content column used by every section. */
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+/* ---- Hero: red banner with logo, title and English subtitle ---- */
+.hero{background:var(--red);color:#fff;text-align:center;padding:40px 0 44px}
+.ring{height:130px;margin:0 auto 18px}
+.ring img{display:block;width:130px;height:130px;margin:0 auto;border-radius:50%;background:#fff}
+.hero h1{font-size:clamp(26px,6vw,38px)}
+.hero .sub{font-size:16px;margin:2px 0 0;opacity:.9;direction:ltr}
+
+/* ---- About section ---- */
+.intro{padding:clamp(28px,5vw,52px) 0 clamp(14px,3vw,22px)}
+h2.sec{font-size:clamp(26px,5.5vw,32px);color:var(--head);padding-bottom:10px;border-bottom:3px solid var(--red);margin-bottom:20px}
+.about{padding-bottom:6px}
+.lead{font-size:clamp(18px,.5vw + 16px,21px);font-weight:500;margin:0}
+.about .lead + p{margin-top:14px}
+.txt{column-gap:48px}
+.txt>*:last-child{margin-bottom:0}
+.txt li{break-inside:avoid}
+@media (min-width:900px){.txt{column-count:2;column-rule:1px solid var(--line)}.txt p,.txt ul{orphans:2;widows:2}}
+
+/* ---- Sticky year navigation (pill buttons) ----
+   The .on class is toggled by the script at the bottom of the page. */
+.years{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.years ul{list-style:none;margin:0 auto;padding:8px 14px;max-width:1120px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.years a{display:block;padding:2px 14px;border:1.5px solid var(--red);border-radius:999px;color:var(--head);text-decoration:none;font-weight:700;font-size:16px;line-height:1.8}
+.years a.on,.years a:hover{background:var(--red);color:#fff}
+
+/* ---- Timeline stages (one <section class="stage"> per period) ---- */
+/* Every second stage gets a tinted background to separate sections. */
+.stage{padding:clamp(30px,5vw,56px) 0;scroll-margin-top:56px}
+.stage:nth-of-type(even){background:var(--surface)}
+.stage .head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:20px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.stage .yr{font-size:clamp(34px,7vw,54px);font-weight:700;color:var(--head);line-height:1.3}
+.stage h3{font-size:clamp(21px,3.6vw,28px)}
+.stage ul{margin:6px 0 14px;padding:0 22px 0 0}
+.stage li{padding-bottom:6px}
+/* ---- Photo grid: responsive columns, min 230px each ---- */
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,22px);margin-top:clamp(18px,3vw,30px)}
+.photos figure{margin:0}
+.photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--ph)}
+.photos figure:last-child:nth-child(odd){grid-column:1/-1}
+.photos figure:last-child:nth-child(odd):not(.wide) img{aspect-ratio:21/9}
+.photos .wide{grid-column:1/-1}            /* figure spans the full row */
+.photos .wide img{aspect-ratio:16/9}        /* wide image, e.g. the podcast cover */
+.photos figcaption{font-size:clamp(13px,.4vw + 12px,16px);color:var(--muted);line-height:1.7;margin-top:6px}
+
+/* ---- Footer: social links ---- */
+footer{background:var(--red-deep);color:#fff;text-align:center;padding:32px 0 24px}
+footer h2{font-size:22px;margin-bottom:18px}
+.social{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px clamp(12px,3vw,28px)}
+.social a{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:15px;line-height:1.4;min-width:64px}
+.social .ic{width:54px;height:54px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center}
+.social a:hover .ic,.social a:focus-visible .ic{background:#f0d9d6}
+.social svg{width:27px;height:27px;fill:currentColor}
+.social svg.st{fill:none;stroke:currentColor;stroke-width:2}
+footer small{display:block;opacity:.8;font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- ===== Hero: logo + project name ===== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="ring">
+      <img src="images/logo.png" alt="شعار إنصاف: ميزان العدل فوق خريطة السودان">
+    </div>
+    <h1>مشروع إنصاف للعدالة الانتقالية</h1>
+    <p class="sub">Insaf Transitional Justice Project</p>
+  </div>
+</header>
+
+<main>
+  <!-- ===== About ===== -->
+  <section class="intro about" id="about">
+    <div class="wrap">
+      <h2 class="sec">عن إنصاف</h2>
+      <div class="txt">
+      <p class="lead">بدأت إنصاف مع بدايات ثورة ديسمبر، أطلقها مجموعة من السودانيين المهتمين بالسودان ومستقبله، من مختلف الخلفيات والتخصصات. وتهدف إنصاف إلى تطوير نموذج للعدالة الانتقالية يعكس الواقع السوداني، ويُسهم في كسر حلقات العنف والانتهاكات ومنع تكرار مآسي الماضي.</p>
+      <p>قدّمت إنصاف تصوراً متكاملاً للعدالة الانتقالية إلى الحكومة الانتقالية بقيادة د. عبد الله حمدوك. ورغم أنه لم يُعتمد رسمياً، واصلت إنصاف عملها على الأرض عبر أنشطة متعددة، شملت توثيق أصوات الضحايا بإصدار كتيب «أصوات الضحايا»، وإعداد دليل للعدالة الانتقالية بالتعاون مع مؤسسة فريدريش إيبرت، إضافةً إلى تنظيم ندوات ومناظرات وورش عمل تستهدف رفع الوعي وتوسيع المشاركة المجتمعية.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Sticky year navigation (anchors to the stages below) ===== -->
+  <nav class="years" aria-label="السنوات">
+    <ul>
+      <li><a href="#y2019">2019</a></li>
+      <li><a href="#y2020">2020</a></li>
+      <li><a href="#y2021">2021‎–‎2022</a></li>
+      <li><a href="#y2024">2024‎–‎2026</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== 2019: launch (forum, Fasher workshop, survey, Khartoum workshops) ===== -->
+  <section class="stage" id="y2019">
+    <div class="wrap">
+      <div class="head"><span class="yr">2019</span><h3>الانطلاقة</h3></div>
+      <div class="txt">
+      <p>استهلت إنصاف نشاطها بمنتداها الأول في طيبة برس، وهو منتدى تعريفي بالمشروع ورؤيته وأهدافه. وفي 10 سبتمبر 2019 سلّمت نسخة من مشروع إنصاف للعدالة الانتقالية إلى قسم الشكاوى والمقترحات برئاسة مجلس الوزراء، آملةً أن يُطَّلع عليه ويؤخذ بعين الاعتبار.</p>
+      <p>وفي الشهر نفسه نظمت ورشة عمل في مدينة الفاشر بشمال دارفور، للتعرف على ميول الشعب السوداني ومواقفه من العدالة الانتقالية. وامتداداً لورشة الفاشر، جرى تقديم استبيان لسكان معسكرات النزوح بمدينة الفاشر لمعرفة آرائهم تجاه العدالة الانتقالية. ومنذ أكتوبر بدأت بنشر بيانات حول الراهن السياسي على صفحتها في فيسبوك. كما عقدت العديد من الورش التدريبية في العدالة الانتقالية بالخرطوم. وفي ديسمبر من العام نفسه عُقدت في الفاشر جلسة تنويرية عن العدالة الانتقالية ودورها في معالجة الانتهاكات الجسيمة لحقوق الإنسان في السودان.</p>
+      </div>
+      <div class="photos">
+        <figure><img src="images/img03.jpg" alt="المشاركون في ورشة الفاشر، شمال دارفور" loading="lazy"><figcaption>ورشة الفاشر، شمال دارفور</figcaption></figure>
+        <figure><img src="images/img04.jpg" alt="تقديم الاستبيان لسكان معسكرات النزوح في الفاشر" loading="lazy"><figcaption>تقديم الاستبيان في معسكرات النزوح بالفاشر</figcaption></figure>
+        <figure><img src="images/img05.jpg" alt="ورشة تدريبية عن العدالة الانتقالية في الخرطوم" loading="lazy"><figcaption>ورشة تدريبية عن العدالة الانتقالية في الخرطوم</figcaption></figure>
+        <figure><img src="images/img06.jpg" alt="جلسة تنويرية عن العدالة الانتقالية في الفاشر، ديسمبر" loading="lazy"><figcaption>جلسة تنويرية عن العدالة الانتقالية في الفاشر، ديسمبر</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2020: Rakouba programme and media workshop ===== -->
+  <section class="stage" id="y2020">
+    <div class="wrap">
+      <div class="head"><span class="yr">2020</span><h3>توسيع دائرة الحوار</h3></div>
+      <div class="txt">
+      <p>في مارس 2020 أطلقت إنصاف برنامج «راكوبة إنصاف»، واستضافت فيه عدداً من المهتمين بالشأن السوداني والعدالة الانتقالية. وفي 15 و16 مارس من العام نفسه عقدت ورشة تدريبية حول دور الإعلام في العدالة الانتقالية بالخرطوم، بالتنسيق مع الهيئة العامة للإذاعة والتلفزيون. وفي يونيو من العام نفسه عقدت مجموعة من الجلسات التنويرية والورش مع أجسام سودانية مختلفة، للتوعية بالعدالة الانتقالية ودورها في معالجة الانتهاكات الجسيمة.</p>
+      </div>
+      <div class="photos">
+        <figure><img src="images/img07.jpg" alt="ورشة دور الإعلام في العدالة الانتقالية بالتنسيق مع الهيئة العامة للإذاعة والتلفزيون" loading="lazy"><figcaption>ورشة دور الإعلام في العدالة الانتقالية بالتنسيق مع الهيئة العامة للإذاعة والتلفزيون</figcaption></figure>
+        <figure><img src="images/img08.jpg" alt="ورشة دور الإعلام في العدالة الانتقالية بالتنسيق مع الهيئة العامة للإذاعة والتلفزيون" loading="lazy"><figcaption>ورشة دور الإعلام في العدالة الانتقالية بالتنسيق مع الهيئة العامة للإذاعة والتلفزيون</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2021-2022: partnership with Friedrich Ebert Stiftung, victims' voices ===== -->
+  <section class="stage" id="y2021">
+    <div class="wrap">
+      <div class="head"><span class="yr">2021‎–‎2022</span><h3>الشراكة وأصوات الضحايا</h3></div>
+      <div class="txt">
+      <p>في عام 2021 عقد مشروع إنصاف للعدالة الانتقالية عدداً من الجلسات التنويرية والورش عن العدالة الانتقالية ودورها في معالجة الانتهاكات الجسيمة لحقوق الإنسان في السودان.</p>
+      <p>وفي يوليو 2021 بدأ التعاون بين مشروع إنصاف للعدالة الانتقالية ومؤسسة فريدريش إيبرت. وشمل ذلك عقد عدد من الورش مع أسر شهداء ثورة ديسمبر المجيدة، تمخض عنها كتيب «أصوات الضحايا». وقد عبّر الكتيب عن آراء الضحايا في العدالة الانتقالية وفي مسائل شائكة.</p>
+      <p>وفي عام 2022 بدأت الخطوات الأولى للعمل المشترك بين إنصاف والمؤسسة بالتحضير لعدد من الأنشطة، إلى أن اندلعت الحرب في أبريل 2023.</p>
+      </div>
+      <div class="photos">
+        <figure><img src="images/img09.jpg" alt="ورش عن العدالة الانتقالية" loading="lazy"><figcaption>ورش عن العدالة الانتقالية</figcaption></figure>
+        <figure><img src="images/img10.jpg" alt="ورش عن العدالة الانتقالية" loading="lazy"><figcaption>ورش عن العدالة الانتقالية</figcaption></figure>
+        <figure><img src="images/img11.jpg" alt="ورشة مع أسر شهداء ثورة ديسمبر المجيدة" loading="lazy"><figcaption>ورشة مع أسر شهداء ثورة ديسمبر المجيدة</figcaption></figure>
+        <figure><img src="images/img12.jpg" alt="ورشة مع أسر شهداء ثورة ديسمبر المجيدة" loading="lazy"><figcaption>ورشة مع أسر شهداء ثورة ديسمبر المجيدة</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2024-2026: work resumed from Uganda (debates, workshops, podcast, guide) ===== -->
+  <section class="stage" id="y2024">
+    <div class="wrap">
+      <div class="head"><span class="yr">2024‎–‎2026</span><h3>استئناف العمل من يوغندا</h3></div>
+      <div class="txt">
+      <p>رغم ظروف الحرب، استأنفت إنصاف عملها في يوغندا عام 2024 عبر عدد من الأنشطة:</p>
+      <ul>
+        <li>مناظرات شبابية في كمبالا حول مسائل شائكة في الشأن السوداني، مثل «السلام أولاً أم العدالة أولاً».</li>
+        <li>ورش تدريبية حضورية في كمبالا، وأخرى عبر الإنترنت لمشاركين موجودين في مصر والسودان.</li>
+        <li>منتدى حواري للنقاش وتبادل الآراء.</li>
+        <li>بودكاست من تسع حلقات، من عناوينها «انتهاكات حقوق الإنسان في السودان»، و«الحرب في السودان وتأثير غياب العدالة»، و«مفاهيم العدالة الانتقالية في السودان»، و«النساء في العدالة الانتقالية»، و«جبر الضرر من منظور جندري»، و«التعافي النفسي للضحايا»، نُشرت على منصات إنصاف في مواقع التواصل الاجتماعي وقناتها على يوتيوب.</li>
+        <li>منتدى «يوم العدالة»، وهو مساحة حوارية تُقام يوم السبت من كل أسبوع عبر سبيسات ولايفات ونقاشات وجلسات حوار على صفحات إنصاف في منصات التواصل المختلفة.</li>
+        <li>في عام 2024 أيضاً بدأت إنصاف العمل على دليل تدريبي للعدالة الانتقالية «درب الإنصاف»، الذي استمر إعداده حتى خروجه في عام 2026.</li>
+      </ul>
+      </div>
+      <div class="photos">
+        <figure><img src="images/img13.jpg" alt="مناظرة «السلام أولاً أم العدالة أولاً؟»" loading="lazy"><figcaption>مناظرة «السلام أولاً أم العدالة أولاً؟»</figcaption></figure>
+        <figure><img src="images/img14.jpg" alt="مناظرة «السلام أولاً أم العدالة أولاً؟»" loading="lazy"><figcaption>مناظرة «السلام أولاً أم العدالة أولاً؟»</figcaption></figure>
+        <figure><img src="images/img15.jpg" alt="مناظرة «السلام أولاً أم العدالة أولاً؟»" loading="lazy"><figcaption>مناظرة «السلام أولاً أم العدالة أولاً؟»</figcaption></figure>
+        <figure><img src="images/img16.jpg" alt="مناظرة «السلام أولاً أم العدالة أولاً؟»" loading="lazy"><figcaption>مناظرة «السلام أولاً أم العدالة أولاً؟»</figcaption></figure>
+        <figure><img src="images/img17.jpg" alt="ورش تدريبية في كمبالا" loading="lazy"><figcaption>ورش تدريبية في كمبالا</figcaption></figure>
+        <figure><img src="images/img18.jpg" alt="ورش تدريبية في كمبالا" loading="lazy"><figcaption>ورش تدريبية في كمبالا</figcaption></figure>
+        <figure class="wide"><img src="images/img19.jpg" alt="بودكاست إنصاف" loading="lazy"><figcaption>بودكاست إنصاف</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Footer: social links + copyright ===== -->
+<footer id="links">
+  <div class="wrap">
+    <h2>تابعونا على منصاتنا</h2>
+    <ul class="social">
+      <li><a href="https://www.facebook.com/INSAF2018" target="_blank" rel="noopener" aria-label="فيسبوك">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg></span>فيسبوك</a></li>
+      <li><a href="https://youtube.com/@insafproject" target="_blank" rel="noopener" aria-label="يوتيوب">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></span>يوتيوب</a></li>
+      <li><a href="https://www.instagram.com/insaf_project/" target="_blank" rel="noopener" aria-label="إنستغرام">
+        <span class="ic"><svg class="st" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>إنستغرام</a></li>
+      <li><a href="https://www.tiktok.com/@insaf_project" target="_blank" rel="noopener" aria-label="تيك توك">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.7a5.3 5.3 0 0 1-3.3-1.2 5.3 5.3 0 0 1-1.9-3.5h-3.3v13.2a2.9 2.9 0 1 1-2-2.8V9.1a6.2 6.2 0 1 0 5.3 6.1V9.5a8.6 8.6 0 0 0 5.2 1.7V7.9a5.3 5.3 0 0 1 0-1.2z"/></svg></span>تيك توك</a></li>
+      <li><a href="https://x.com/insaf_project" target="_blank" rel="noopener" aria-label="إكس">
+        <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.5h2L6.5 3.2H4.3l13.3 17.5z"/></svg></span>إكس</a></li>
+    </ul>
+    <small>مشروع إنصاف للعدالة الانتقالية © 2019‎–‎2026</small>
+  </div>
+</footer>
+
+<!-- Highlights the current year in the sticky nav while scrolling.
+     Uses IntersectionObserver; if the browser lacks it, the nav simply stays un-highlighted. -->
+<script>
+(function(){
+  // Nav links and the timeline sections they point to.
+  var links=document.querySelectorAll('.years a');
+  var stages=document.querySelectorAll('.stage');
+  // Graceful fallback for very old browsers.
+  if(!('IntersectionObserver' in window))return;
+  // When a stage crosses the band 30%-40% from the top of the viewport,
+  // mark the matching nav link as active (class "on") and clear the others.
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)});
+      }
+    });
+  },{rootMargin:'-30% 0px -60% 0px'});
+  stages.forEach(function(s){io.observe(s)});
+})();
+</script>
+</body>
+</html>
